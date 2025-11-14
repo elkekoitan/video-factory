@@ -16,6 +16,8 @@ const users_1 = __importDefault(require("./routes/users"));
 const posts_1 = __importDefault(require("./routes/posts"));
 const subscriptions_1 = __importDefault(require("./routes/subscriptions"));
 const tips_1 = __importDefault(require("./routes/tips"));
+const socialProducts_1 = __importDefault(require("./routes/socialProducts"));
+const productAnalytics_1 = __importDefault(require("./routes/productAnalytics"));
 // Load environment variables
 dotenv_1.default.config();
 const app = (0, express_1.default)();
@@ -43,6 +45,8 @@ app.use('/api/users', users_1.default);
 app.use('/api/posts', posts_1.default);
 app.use('/api/subscriptions', subscriptions_1.default);
 app.use('/api/tips', tips_1.default);
+app.use('/api/social', socialProducts_1.default);
+app.use('/api/analytics', productAnalytics_1.default);
 // Error handling
 app.use((err, req, res, next) => {
     console.error('Error:', err);

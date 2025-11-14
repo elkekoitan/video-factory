@@ -12,6 +12,8 @@ import userRoutes from './routes/users';
 import postRoutes from './routes/posts';
 import subscriptionRoutes from './routes/subscriptions';
 import tipRoutes from './routes/tips';
+import socialProductsRoutes from './routes/socialProducts';
+import productAnalyticsRoutes from './routes/productAnalytics';
 
 // Load environment variables
 dotenv.config();
@@ -46,6 +48,8 @@ app.use('/api/users', userRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/tips', tipRoutes);
+app.use('/api/social', socialProductsRoutes);
+app.use('/api/analytics', productAnalyticsRoutes);
 
 // Error handling
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
