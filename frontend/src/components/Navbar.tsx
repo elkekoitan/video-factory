@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, Compass, User, LogOut, DollarSign } from 'lucide-react';
+import { Home, Compass, User, LogOut, DollarSign, Package, BarChart3 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 
 const Navbar = () => {
@@ -36,6 +36,16 @@ const Navbar = () => {
                 <Link to="/dashboard" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
                   <DollarSign size={20} />
                   <span className="hidden md:inline">Dashboard</span>
+                </Link>
+
+                <Link to="/products" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <Package size={20} />
+                  <span className="hidden md:inline">Products</span>
+                </Link>
+
+                <Link to="/analytics" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <BarChart3 size={20} />
+                  <span className="hidden md:inline">Analytics</span>
                 </Link>
 
                 <Link

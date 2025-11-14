@@ -79,3 +79,31 @@ export const tips = {
   getReceived: () => api.get('/tips/received'),
   getSent: () => api.get('/tips/sent'),
 };
+
+// Social Products API
+export const socialProducts = {
+  getPlatforms: () => api.get('/social/platforms'),
+  getProductTypes: (platformId: number) => api.get(`/social/platforms/${platformId}/types`),
+  create: (data: any) => api.post('/social/products', data),
+  getAll: (params?: any) => api.get('/social/products', { params }),
+  getById: (id: number) => api.get(`/social/products/${id}`),
+  update: (id: number, data: any) => api.put(`/social/products/${id}`, data),
+  delete: (id: number) => api.delete(`/social/products/${id}`),
+  publish: (id: number) => api.post(`/social/products/${id}/publish`),
+  getAnalytics: (id: number, params?: any) => api.get(`/social/products/${id}/analytics`, { params }),
+  getPlatformStats: () => api.get('/social/stats/platforms'),
+  createCrossPlatformSchedule: (data: any) => api.post('/social/cross-platform-schedule', data),
+  getCrossPlatformSchedules: () => api.get('/social/cross-platform-schedules'),
+};
+
+// Analytics API
+export const analytics = {
+  getOverview: (params?: any) => api.get('/analytics/overview', { params }),
+  recordView: (productId: number, userId?: number) => api.post(`/analytics/products/${productId}/view`, { userId }),
+  recordLike: (productId: number) => api.post(`/analytics/products/${productId}/like`),
+  recordShare: (productId: number) => api.post(`/analytics/products/${productId}/share`),
+  purchase: (productId: number, data?: any) => api.post(`/analytics/products/${productId}/purchase`, data),
+  getPurchases: () => api.get('/analytics/purchases'),
+  addReview: (productId: number, data: any) => api.post(`/analytics/products/${productId}/review`, data),
+  getReviews: (productId: number) => api.get(`/analytics/products/${productId}/reviews`),
+};

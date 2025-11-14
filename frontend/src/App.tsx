@@ -10,6 +10,9 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import Explore from './pages/Explore';
 import Dashboard from './pages/Dashboard';
+import SocialProducts from './pages/SocialProducts';
+import CreateProduct from './pages/CreateProduct';
+import ProductAnalytics from './pages/ProductAnalytics';
 import NotFound from './pages/NotFound';
 
 // Components
@@ -47,6 +50,30 @@ function App() {
               element={
                 <PrivateRoute>
                   <Dashboard />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/products"
+              element={
+                <PrivateRoute>
+                  <SocialProducts />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/products/create"
+              element={
+                <PrivateRoute>
+                  <CreateProduct />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/analytics"
+              element={
+                <PrivateRoute>
+                  <ProductAnalytics />
                 </PrivateRoute>
               }
             />
