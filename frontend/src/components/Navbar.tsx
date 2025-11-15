@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, Compass, User, LogOut, DollarSign } from 'lucide-react';
+import { Home, Compass, User, LogOut, DollarSign, Sparkles, Link2, BarChart3, Briefcase, Shield } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 
 const Navbar = () => {
@@ -37,6 +37,33 @@ const Navbar = () => {
                   <DollarSign size={20} />
                   <span className="hidden md:inline">Dashboard</span>
                 </Link>
+
+                <Link to="/content-studio" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <Sparkles size={20} />
+                  <span className="hidden md:inline">AI Studio</span>
+                </Link>
+
+                <Link to="/social-connections" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <Link2 size={20} />
+                  <span className="hidden md:inline">Connections</span>
+                </Link>
+
+                <Link to="/analytics" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <BarChart3 size={20} />
+                  <span className="hidden md:inline">Analytics</span>
+                </Link>
+
+                <Link to="/sponsorships" className="flex items-center space-x-2 text-gray-700 hover:text-primary-600 transition-colors">
+                  <Briefcase size={20} />
+                  <span className="hidden md:inline">Deals</span>
+                </Link>
+
+                {user?.isAdmin && (
+                  <Link to="/admin" className="flex items-center space-x-2 text-red-600 hover:text-red-700 transition-colors">
+                    <Shield size={20} />
+                    <span className="hidden md:inline">Admin</span>
+                  </Link>
+                )}
 
                 <Link
                   to={`/profile/${user?.username}`}

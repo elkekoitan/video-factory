@@ -10,6 +10,11 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import Explore from './pages/Explore';
 import Dashboard from './pages/Dashboard';
+import ContentStudio from './pages/ContentStudio';
+import SocialConnections from './pages/SocialConnections';
+import Analytics from './pages/Analytics';
+import Sponsorships from './pages/Sponsorships';
+import AdminDashboard from './pages/AdminDashboard';
 import NotFound from './pages/NotFound';
 
 // Components
@@ -47,6 +52,46 @@ function App() {
               element={
                 <PrivateRoute>
                   <Dashboard />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/content-studio"
+              element={
+                <PrivateRoute>
+                  <ContentStudio />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/social-connections"
+              element={
+                <PrivateRoute>
+                  <SocialConnections />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/analytics"
+              element={
+                <PrivateRoute>
+                  <Analytics />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/sponsorships"
+              element={
+                <PrivateRoute>
+                  <Sponsorships />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <PrivateRoute>
+                  <AdminDashboard />
                 </PrivateRoute>
               }
             />
