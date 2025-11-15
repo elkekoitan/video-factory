@@ -56,14 +56,22 @@ Based on research of leading platforms (Instagram, TikTok, Patreon, OnlyFans), I
 - **Zustand** - Lightweight state management
 - **React Router** - Client-side routing
 - **Axios** - HTTP client
+- **Stripe.js** - Payment processing
+- **Supabase Client** - Database client
 
 ### Backend
 - **Node.js** - JavaScript runtime
 - **Express** - Web framework
 - **TypeScript** - Type-safe backend
-- **SQLite** - Lightweight database (easily upgradable to PostgreSQL)
+- **Supabase (PostgreSQL)** - Production-ready database
+- **Stripe** - Payment processing and subscriptions
 - **JWT** - Secure authentication
 - **bcrypt** - Password hashing
+
+### Infrastructure
+- **Supabase** - Database hosting and auth
+- **Vercel** - Serverless deployment
+- **Stripe** - Payment infrastructure
 
 ## 📦 Installation
 
@@ -93,10 +101,41 @@ cp .env.example .env
 
 Edit `backend/.env`:
 ```env
+# Server Configuration
 PORT=5000
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
 NODE_ENV=development
 FRONTEND_URL=http://localhost:5173
+
+# JWT Configuration
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+
+# Supabase Configuration
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
+
+# Stripe Configuration
+STRIPE_SECRET_KEY=sk_test_your_secret_key_here
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret_here
+STRIPE_PUBLISHABLE_KEY=pk_test_your_publishable_key_here
+```
+
+Frontend (.env):
+```bash
+cd frontend
+cp .env.example .env
+```
+
+Edit `frontend/.env`:
+```env
+# API Configuration
+VITE_API_URL=http://localhost:5000
+
+# Stripe Configuration
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_your_publishable_key_here
+
+# Supabase Configuration
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your_anon_key_here
 ```
 
 4. **Start the application**
@@ -194,14 +233,35 @@ colors: {
 
 ## 🚀 Deployment
 
-### Backend
-1. Set up PostgreSQL database
-2. Update database connection in `backend/src/database/db.ts`
-3. Deploy to Heroku, Railway, or DigitalOcean
+InfluenceHub, Supabase ve Vercel ile production-ready deploy edilmiştir.
 
-### Frontend
-1. Build: `cd frontend && npm run build`
-2. Deploy to Vercel, Netlify, or Cloudflare Pages
+### Hızlı Deploy
+
+1. **Supabase Kurulumu**
+   - Yeni proje oluştur
+   - `supabase/migrations/20250115000000_initial_schema.sql` dosyasını çalıştır
+   - API keys'leri al
+
+2. **Stripe Kurulumu**
+   - Stripe hesabı oluştur
+   - API keys'leri al
+   - Webhook endpoint'i yapılandır
+
+3. **Vercel Deploy**
+   ```bash
+   # Backend
+   cd backend
+   vercel
+
+   # Frontend
+   cd frontend
+   vercel
+   ```
+
+4. **Environment Variables Ayarla**
+   - Vercel Dashboard'da tüm environment variables'ları ekle
+
+Detaylı deployment talimatları için [DEPLOYMENT.md](./DEPLOYMENT.md) dosyasına bakın.
 
 ## 🤝 Contributing
 
@@ -221,8 +281,12 @@ MIT License - feel free to use this project for your own purposes.
 - ✅ Subscriptions
 - ✅ Tips
 
-### Phase 2 (Next)
-- ⏳ Payment integration (Stripe)
+### Phase 2 (Completed)
+- ✅ Payment integration (Stripe)
+- ✅ Subscription management
+- ✅ Paywall system
+- ✅ Tip system with Stripe
+- ✅ Webhook handling
 - ⏳ File upload (images/videos)
 - ⏳ Direct messaging
 - ⏳ Notifications system

@@ -42,3 +42,10 @@ public/uploads/
 
 # OS
 Thumbs.db
+
+# Vercel
+.vercel
+
+# Supabase
+.branches
+.temp

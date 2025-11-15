@@ -12,6 +12,8 @@ import userRoutes from './routes/users';
 import postRoutes from './routes/posts';
 import subscriptionRoutes from './routes/subscriptions';
 import tipRoutes from './routes/tips';
+import paymentRoutes from './routes/payments';
+import webhookRoutes from './routes/webhooks';
 
 // Load environment variables
 dotenv.config();
@@ -29,6 +31,11 @@ app.use(cors({
   credentials: true
 }));
 app.use(morgan('dev'));
+
+// Webhook route needs raw body for Stripe signature verification
+app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }));
+
+// Regular JSON parsing for other routes
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -46,6 +53,8 @@ app.use('/api/users', userRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/tips', tipRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/webhooks', webhookRoutes);
 
 // Error handling
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
